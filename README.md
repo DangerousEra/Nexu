@@ -3,43 +3,61 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-4.0.0-3b82f6">
-  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-1e3a8a?logo=googlechrome&logoColor=white">
-  <img alt="Gemini" src="https://img.shields.io/badge/AI-Gemini%20API-67e8f9?logo=googlegemini&logoColor=black">
-  <img alt="No build step" src="https://img.shields.io/badge/build-none%20needed-34d399">
-  <img alt="Stars" src="https://img.shields.io/github/stars/DangerousEra/Nexu?style=flat&color=fde047">
+  <a href="https://github.com/DangerousEra/Nexu/releases"><img alt="Version" src="https://img.shields.io/badge/version-4.1.0-3b82f6?style=flat-square"></a>
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-1e3a8a?style=flat-square&logo=googlechrome&logoColor=white">
+  <img alt="Gemini API" src="https://img.shields.io/badge/AI-Gemini%20API-67e8f9?style=flat-square&logo=googlegemini&logoColor=black">
+  <img alt="No build step" src="https://img.shields.io/badge/build-none-34d399?style=flat-square">
+  <a href="https://github.com/DangerousEra/Nexu/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/DangerousEra/Nexu?style=flat-square&color=fde047"></a>
+  <a href="https://github.com/DangerousEra/Nexu/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/DangerousEra/Nexu?style=flat-square&color=93c5fd"></a>
 </p>
 
-# Nexu
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#meet-the-pet">The pet</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#shortcuts">Shortcuts</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#privacy">Privacy</a>
+</p>
 
-Nexu is a Chrome extension that puts a small pixel pet on every page. Ask it, and it
-takes a screenshot of what you can see, sends it to Gemini with **your own API key**,
-and gives you the answer. It can show the answer in a speech bubble, or put it
-straight into the page for you.
+---
+
+<img src="assets/pet.svg" alt="Nexu, the animated pixel pet" width="120" align="right">
+
+**Nexu** is a Chrome extension that puts a small animated pixel pet on every page.
+Ask it, and it takes a screenshot of what you can see, sends it to Gemini with
+**your own API key**, and gives you the answer. The answer either floats in the pet's
+speech bubble or goes straight into the page.
+
+No server, no account, no build step. Load the folder and go.
 
 ## Features
 
-| | Feature | What it does |
-| --- | --- | --- |
-| 👾 | **Pixel pet** | A draggable pixel character that floats on the page, blinks, scans and reacts. No panel to open. |
-| 💬 | **Floating answer** | The answer appears in the pet's speech bubble. Click the bubble to dismiss it. |
-| ⌨️ | **Shortcut keys** | Solve without touching the mouse. Every shortcut is listed in Settings and can be changed. |
-| ✍️ | **Auto fill** | Selects the matching option for multiple choice, or types into the answer box for fill-in questions. |
-| 🔑 | **Your key, your browser** | The Gemini key is stored locally and sent only to Google's Gemini API. |
-| 🔁 | **Model fallback** | If the chosen Gemini model is busy, Nexu tries the next one automatically. |
+| Feature | What it does |
+| --- | --- |
+| **Pixel pet** | A draggable pixel character that floats on the page, blinks, looks around, scans and reacts. There is no panel to open. |
+| **Floating answer** | The answer appears in the pet's speech bubble. Click the bubble to dismiss it. |
+| **Shortcut keys** | Solve without touching the mouse. Every shortcut is listed in Settings and can be changed. |
+| **Auto fill** | Selects the matching option for multiple choice, or types into the answer box for fill-in questions. |
+| **Your key, your browser** | The Gemini key is stored locally and sent only to Google's Gemini API. |
+| **Model fallback** | If the chosen Gemini model is busy, Nexu tries the next one automatically. |
 
-## Shortcuts
+## Meet the pet
 
-| Action | Default | What happens |
-| --- | --- | --- |
-| Show answer | `Alt` + `Shift` + `S` | Solves the screen and shows the answer in the bubble |
-| Fill answer | `Alt` + `Shift` + `A` | Solves the screen and puts the answer into the page |
-| Hide or show the pet | `Alt` + `Shift` + `H` | Toggles the pet (the toolbar icon does the same) |
+The pet is drawn in code, pixel by pixel, from one small sprite in `shared.js`. The
+same sprite draws the pet on the page, the one in Settings and the toolbar icon, so
+the extension ships no image files at all.
 
-Change them in **Settings**: click a shortcut box and press the keys you want.
+<p align="center">
+  <img src="assets/pet-states.svg" alt="Nexu pet states: idle, looking, scanning, answer and error" width="760">
+</p>
 
-You can also use the mouse: click the pet to show the answer, or hover it for
-**Fill** and **Settings**.
+| State | When you see it |
+| --- | --- |
+| **Idle / Looking** | Waiting. It blinks and glances around on its own. |
+| **Scanning** | Reading the screen and waiting for Gemini. |
+| **Answer** | It has an answer and is showing it. |
+| **Error** | Something went wrong, for example a missing API key. |
 
 ## Install
 
@@ -52,6 +70,19 @@ You can also use the mouse: click the pet to show the answer, or hover it for
 6. Refresh any page that was already open.
 
 Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+## Shortcuts
+
+| Action | Default | What happens |
+| --- | --- | --- |
+| Show answer | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Solves the screen and shows the answer in the bubble |
+| Fill answer | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> | Solves the screen and puts the answer into the page |
+| Hide or show the pet | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> | Toggles the pet (the toolbar icon does the same) |
+
+Change them in **Settings**: click a shortcut box and press the keys you want.
+
+You can also use the mouse: click the pet to show the answer, or hover it for
+**Fill** and **Settings**.
 
 ## How it works
 
@@ -73,23 +104,28 @@ screen.
 
 ```
 manifest.json    Extension manifest (Manifest V3)
-background.js    Screenshot capture and the Gemini request
+background.js    Screenshot capture, the Gemini request and the toolbar icon
 shared.js        Pixel pet sprite and shortcut helpers
 content.js       The pet, the answer bubble, shortcuts and auto fill
 options.html     Settings page
 options.js       Settings logic
-assets/          Icons and the README banner
+assets/          README artwork only (banner, animated pet, pet states)
 ```
 
-## Good to know
+<details>
+<summary><b>Good to know</b></summary>
 
 - Nexu never submits a form. It selects or types, and you press submit.
 - It reads the **visible** part of the page only, so scroll the question into view.
 - Questions inside an embedded frame can be answered in the bubble, but auto fill
   works on the main page only.
 - Shortcuts do not work on Chrome's own pages (`chrome://`) or the Web Store.
+- On the `chrome://extensions` page Chrome shows its default tile for Nexu, because
+  the icon is drawn at runtime. The toolbar shows the pixel pet.
 - Gemini can be wrong. Check the answer before you rely on it.
 - Each solve uses your Gemini quota.
+
+</details>
 
 ## Privacy
 
@@ -101,3 +137,10 @@ your key or commit it to a repository.
 
 Use Nexu for practice, revision and your own learning. Follow the rules of any test,
 course or platform you use it on.
+
+---
+
+<p align="center">
+  <img src="assets/pet.svg" alt="" width="48"><br>
+  <sub>Built by <a href="https://github.com/DangerousEra">DangerousEra</a></sub>
+</p>

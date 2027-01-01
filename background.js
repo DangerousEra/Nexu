@@ -1,3 +1,37 @@
+importScripts("shared.js");
+
+// The toolbar icon is drawn from the same pixel sprite as the pet,
+// so the extension ships no image files.
+function drawIcon(size) {
+  const grid = NexuShared.rows("idle");
+  const cell = Math.floor(size / 12);
+  const offX = Math.floor((size - cell * 12) / 2);
+  const offY = Math.floor((size - cell * grid.length) / 2);
+  const canvas = new OffscreenCanvas(size, size);
+  const ctx = canvas.getContext("2d");
+  grid.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      const colour = NexuShared.PALETTE[row[x]];
+      if (!colour) continue;
+      ctx.fillStyle = colour;
+      ctx.fillRect(offX + x * cell, offY + y * cell, cell, cell);
+    }
+  });
+  return ctx.getImageData(0, 0, size, size);
+}
+
+function setPixelIcon() {
+  try {
+    chrome.action.setIcon({ imageData: { 16: drawIcon(16), 32: drawIcon(32), 48: drawIcon(48), 128: drawIcon(128) } });
+  } catch (e) {
+    console.warn("Nexu could not draw its icon:", e);
+  }
+}
+
+chrome.runtime.onInstalled.addListener(setPixelIcon);
+chrome.runtime.onStartup.addListener(setPixelIcon);
+setPixelIcon();
+
 chrome.action.onClicked.addListener(async (tab) => {
   if (!tab.id) return;
   try {

@@ -82,5 +82,5 @@
     return parts.join("+");
   }
 
-  g.NexuShared = { svg, FRAMES, DEFAULT_SHORTCUTS, combo };
+  g.NexuShared = { svg, rows, PALETTE, FRAMES, DEFAULT_SHORTCUTS, combo };
 })(globalThis);

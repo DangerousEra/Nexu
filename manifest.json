@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nexu - Screen Sage",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Nexu is a pixel pet that reads the visible screen with Gemini, shows the answer, and can fill it in with a shortcut.",
   "permissions": [
     "activeTab",
@@ -12,23 +12,11 @@
     "<all_urls>",
     "https://generativelanguage.googleapis.com/*"
   ],
-  "icons": {
-    "16": "assets/icon16.png",
-    "32": "assets/icon32.png",
-    "48": "assets/icon48.png",
-    "128": "assets/icon128.png"
-  },
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Hide or show Nexu",
-    "default_icon": {
-      "16": "assets/icon16.png",
-      "32": "assets/icon32.png",
-      "48": "assets/icon48.png",
-      "128": "assets/icon128.png"
-    }
+    "default_title": "Hide or show Nexu"
   },
   "options_page": "options.html",
   "content_scripts": [
