@@ -38,7 +38,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const prompt =
         "Read this browser screenshot and identify the clearest visible quiz or exam question. " +
         "Return ONLY the final answer. If it is multiple choice, return only the option letter " +
-        "and the exact option text, for example: B. Photosynthesis. Do not include explanation, " +
+        "and the exact option text, for example: B. Photosynthesis. If it is a fill-in or short-answer " +
+        "question, return only the exact word, number or phrase to enter. Do not include explanation, " +
         "steps, reasoning, notes, markdown, or extra sentences. Do not click or submit anything. " +
         "If no clear question is visible, return exactly: No clear question found.";
 
@@ -71,7 +72,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
               }],
               generationConfig: {
                 temperature: 0,
-                maxOutputTokens: 32
+                maxOutputTokens: 64
               }
             })
           }

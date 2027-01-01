@@ -1,19 +1,28 @@
 {
   "manifest_version": 3,
   "name": "Nexu - Screen Sage",
-  "version": "3.0.0",
-  "description": "Nexu reads the visible screen with Gemini and shows only the answer option.",
-  "permissions": ["activeTab", "tabs", "storage"],
-  "host_permissions": ["<all_urls>", "https://generativelanguage.googleapis.com/*"],
+  "version": "4.0.0",
+  "description": "Nexu is a pixel pet that reads the visible screen with Gemini, shows the answer, and can fill it in with a shortcut.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://generativelanguage.googleapis.com/*"
+  ],
   "icons": {
     "16": "assets/icon16.png",
     "32": "assets/icon32.png",
     "48": "assets/icon48.png",
     "128": "assets/icon128.png"
   },
-  "background": {"service_worker": "background.js"},
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
-    "default_title": "Open Nexu",
+    "default_title": "Hide or show Nexu",
     "default_icon": {
       "16": "assets/icon16.png",
       "32": "assets/icon32.png",
@@ -22,21 +31,16 @@
     }
   },
   "options_page": "options.html",
-  "web_accessible_resources": [{
-    "resources": [
-      "assets/nexu-logo.svg",
-      "assets/nexu-mascot.png",
-      "assets/nexu-idle.png",
-      "assets/nexu-scan.png",
-      "assets/nexu-think.png",
-      "assets/nexu-answer.png",
-      "assets/nexu-spark.png"
-    ],
-    "matches": ["<all_urls>"]
-  }],
-  "content_scripts": [{
-    "matches": ["<all_urls>"],
-    "js": ["content.js"],
-    "run_at": "document_idle"
-  }]
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
 }

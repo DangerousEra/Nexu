@@ -2,55 +2,74 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Nexu - Gemini Settings</title>
+<title>Nexu Settings</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-body{min-height:100vh;margin:0;padding:42px 22px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fafc;background:linear-gradient(145deg,#070b18,#17164a 54%,#043447)}
-main{width:min(760px,100%);margin:0 auto}
-.shell{position:relative;overflow:hidden;border:1px solid rgba(107,212,255,.2);border-radius:22px;background:rgba(8,13,31,.82);box-shadow:0 26px 80px rgba(0,0,0,.42),0 0 46px rgba(0,184,255,.13),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(18px)}
-.shell:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 0%,rgba(69,214,255,.24),transparent 31%),radial-gradient(circle at 100% 2%,rgba(130,88,255,.2),transparent 28%);pointer-events:none}
-.inner{position:relative;padding:30px}
-.brand{display:flex;align-items:center;gap:18px;margin-bottom:28px}
-.mark{width:88px;height:88px;border-radius:24px;background:linear-gradient(145deg,#0d1e4e,#0dcaf2);display:grid;place-items:center;box-shadow:0 16px 40px rgba(0,200,255,.24);overflow:hidden}
-.mark img{width:104px;height:104px;object-fit:cover;object-position:center top;animation:bob 2.8s ease-in-out infinite}
-.logo{width:176px;height:auto;display:block;filter:drop-shadow(0 0 14px rgba(0,200,255,.28))}
-h1{margin:0;font-size:0;line-height:0}
-p{margin:8px 0 0;color:#b8d7f4;font-size:14px;line-height:1.5}
-label{display:block;margin-top:18px;color:#e5e7eb;font-size:13px;font-weight:900}
-input{width:100%;height:48px;margin-top:8px;padding:0 14px;border:1px solid rgba(107,212,255,.18);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:14px;outline:none}
-input:focus{border-color:#6ee7ff;box-shadow:0 0 0 4px rgba(0,200,255,.15)}
-.row{display:flex;align-items:center;gap:12px;margin-top:22px}
-button{height:46px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#f8fafc,#6ee7ff 48%,#7c3cff);color:#07111f;font-weight:900;cursor:pointer;box-shadow:0 15px 34px rgba(0,200,255,.18)}
-#saved{color:#8fffe0;font-weight:900;font-size:13px}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+body{min-height:100vh;margin:0;padding:40px 20px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#f8fafc;background:#070b18}
+main{width:min(720px,100%);margin:0 auto}
+.card{border:3px solid #1e3a8a;background:#0b1020;box-shadow:6px 6px 0 rgba(0,0,0,.5);padding:26px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:18px}
+#pet{width:72px;height:66px;flex:none}
+h1{margin:0;font-size:26px;letter-spacing:.04em}
+h2{margin:0 0 4px;font-size:15px;color:#67e8f9;text-transform:uppercase;letter-spacing:.08em}
+p{margin:6px 0 0;color:#a5b8d8;font-size:13px;line-height:1.55}
+label{display:block;margin-top:16px;color:#e5e7eb;font-size:12px;font-weight:700}
+input{width:100%;height:44px;margin-top:7px;padding:0 12px;border:2px solid #1e3a8a;background:#070b18;color:#fff;font:inherit;font-size:14px;outline:none}
+input:focus{border-color:#67e8f9}
+.keys{display:grid;grid-template-columns:1fr 190px;gap:10px 14px;align-items:center;margin-top:14px}
+.keys span{font-size:13px;color:#e5e7eb}
+.keys small{display:block;color:#8ea3c7;font-size:11px;margin-top:2px}
+.keys input{margin:0;text-align:center;cursor:pointer;font-weight:700}
+.keys input.recording{border-color:#fde047;color:#fde047}
+.row{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+button{height:42px;padding:0 16px;border:2px solid #3b82f6;background:#3b82f6;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:none;color:#93c5fd}
+#saved{color:#34d399;font-weight:700;font-size:13px}
+#saved.bad{color:#f87171}
+@media (max-width:520px){.keys{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
-  <section class="shell">
-    <div class="inner">
-      <div class="brand">
-        <span class="mark" aria-hidden="true">
-          <img src="assets/nexu-idle.png" alt="">
-        </span>
-        <div>
-          <h1>Nexu</h1>
-          <img class="logo" src="assets/nexu-logo.svg" alt="Nexu">
-          <p>Screen Sage settings for fast option-only answers.</p>
-        </div>
-      </div>
-      <label for="apiKey">Gemini API Key</label>
-      <input id="apiKey" type="password" placeholder="Your Gemini API key" autocomplete="off">
-      <label for="model">Model</label>
-      <input id="model" value="gemini-3.6-flash">
-      <div class="row">
-        <button id="save">Save settings</button>
-        <span id="saved"></span>
+  <section class="card">
+    <div class="brand">
+      <div id="pet" aria-hidden="true"></div>
+      <div>
+        <h1>NEXU</h1>
+        <p>Your pixel pet that reads the screen and answers with your own Gemini key.</p>
       </div>
     </div>
   </section>
+
+  <section class="card">
+    <h2>Gemini</h2>
+    <p>The key stays in this browser and is sent only to Google's Gemini API.</p>
+    <label for="apiKey">API key</label>
+    <input id="apiKey" type="password" placeholder="Your Gemini API key" autocomplete="off">
+    <label for="model">Model</label>
+    <input id="model" value="gemini-3.6-flash">
+  </section>
+
+  <section class="card">
+    <h2>Shortcuts</h2>
+    <p>Click a box, then press the keys you want. Use Ctrl, Alt or Cmd with a letter or number, or a function key.</p>
+    <div class="keys">
+      <span>Show answer<small>The pet shows the answer in its bubble.</small></span>
+      <input id="key_show" data-action="show" readonly>
+      <span>Fill answer<small>Selects the option or types into the answer box.</small></span>
+      <input id="key_fill" data-action="fill" readonly>
+      <span>Hide or show the pet<small>Also works from the toolbar icon.</small></span>
+      <input id="key_toggle" data-action="toggle" readonly>
+    </div>
+    <div class="row">
+      <button id="save">Save settings</button>
+      <button id="reset" class="ghost">Reset shortcuts</button>
+      <span id="saved"></span>
+    </div>
+  </section>
 </main>
+<script src="shared.js"></script>
 <script src="options.js"></script>
 </body>
 </html>
