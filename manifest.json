@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Nexu - Screen Sage",
-  "version": "4.1.0",
-  "description": "Nexu is a pixel pet that reads the visible screen with Gemini, shows the answer, and can fill it in with a shortcut.",
+  "version": "4.2.0",
+  "description": "Nexu is a pixel pet that reads the visible screen with Gemini, shows the answer, and can fill it in with a shortcut. Choose your pet: slime, cat or ghost.",
   "permissions": [
     "activeTab",
     "tabs",

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DangerousEra/Nexu/releases"><img alt="Version" src="https://img.shields.io/badge/version-4.1.0-3b82f6?style=flat-square"></a>
+  <a href="https://github.com/DangerousEra/Nexu/releases"><img alt="Version" src="https://img.shields.io/badge/version-4.2.0-3b82f6?style=flat-square"></a>
   <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-1e3a8a?style=flat-square&logo=googlechrome&logoColor=white">
   <img alt="Gemini API" src="https://img.shields.io/badge/AI-Gemini%20API-67e8f9?style=flat-square&logo=googlegemini&logoColor=black">
   <img alt="No build step" src="https://img.shields.io/badge/build-none-34d399?style=flat-square">
@@ -36,6 +36,7 @@ No server, no account, no build step. Load the folder and go.
 | Feature | What it does |
 | --- | --- |
 | **Pixel pet** | A draggable pixel character that floats on the page, blinks, looks around, scans and reacts. There is no panel to open. |
+| **Choose your pet** | Three characters to pick from in Settings: Slime, Cat or Ghost. The pet and the toolbar icon switch straight away. |
 | **Floating answer** | The answer appears in the pet's speech bubble. Click the bubble to dismiss it. |
 | **Shortcut keys** | Solve without touching the mouse. Every shortcut is listed in Settings and can be changed. |
 | **Auto fill** | Selects the matching option for multiple choice, or types into the answer box for fill-in questions. |
@@ -44,20 +45,23 @@ No server, no account, no build step. Load the folder and go.
 
 ## Meet the pet
 
-The pet is drawn in code, pixel by pixel, from one small sprite in `shared.js`. The
-same sprite draws the pet on the page, the one in Settings and the toolbar icon, so
-the extension ships no image files at all.
+Nexu comes with three pets, **Slime**, **Cat** and **Ghost**. Pick yours in
+**Settings**, and it changes on every open tab and in the toolbar straight away.
+
+Every pet is drawn in code, pixel by pixel, from a small 16 x 16 sprite in
+`shared.js`. The same sprite draws the pet on the page, the one in Settings and the
+toolbar icon, so the extension ships no image files at all.
 
 <p align="center">
-  <img src="assets/pet-states.svg" alt="Nexu pet states: idle, looking, scanning, answer and error" width="760">
+  <img src="assets/pet-states.svg" alt="The three Nexu pets in each state: idle, looking, scanning, answer and error" width="760">
 </p>
 
 | State | When you see it |
 | --- | --- |
 | **Idle / Looking** | Waiting. It blinks and glances around on its own. |
-| **Scanning** | Reading the screen and waiting for Gemini. |
-| **Answer** | It has an answer and is showing it. |
-| **Error** | Something went wrong, for example a missing API key. |
+| **Scanning** | Reading the screen and waiting for Gemini. Its eyes turn cyan and thinking dots appear. |
+| **Answer** | It has an answer and is showing it, with a smile and sparkles. |
+| **Error** | Something went wrong, for example a missing API key. It shows an "oops" face. |
 
 ## Install
 
@@ -66,7 +70,7 @@ the extension ships no image files at all.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the Nexu folder.
 4. Open Nexu's **Settings** (hover the pet, or use the extension's options).
-5. Paste your Gemini API key and press **Save settings**.
+5. Pick your pet, paste your Gemini API key and press **Save settings**.
 6. Refresh any page that was already open.
 
 Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
@@ -105,9 +109,9 @@ screen.
 ```
 manifest.json    Extension manifest (Manifest V3)
 background.js    Screenshot capture, the Gemini request and the toolbar icon
-shared.js        Pixel pet sprite and shortcut helpers
+shared.js        The three pixel pets and shortcut helpers
 content.js       The pet, the answer bubble, shortcuts and auto fill
-options.html     Settings page
+options.html     Settings page (pet picker, API key, shortcuts)
 options.js       Settings logic
 assets/          README artwork only (banner, animated pet, pet states)
 ```

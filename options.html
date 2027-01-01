@@ -10,7 +10,12 @@ body{min-height:100vh;margin:0;padding:40px 20px;font-family:ui-monospace,"SF Mo
 main{width:min(720px,100%);margin:0 auto}
 .card{border:3px solid #1e3a8a;background:#0b1020;box-shadow:6px 6px 0 rgba(0,0,0,.5);padding:26px;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:18px}
-#pet{width:72px;height:66px;flex:none}
+#pet{width:72px;height:72px;flex:none}
+.pets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.pets button{height:auto;padding:14px 8px 10px;background:#070b18;border:3px solid #1e3a8a;color:#e5e7eb;font-size:13px}
+.pets button:hover{border-color:#3b82f6}
+.pets button.on{border-color:#67e8f9;color:#67e8f9;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+.pets .art{display:block;width:72px;height:72px;margin:0 auto 8px}
 h1{margin:0;font-size:26px;letter-spacing:.04em}
 h2{margin:0 0 4px;font-size:15px;color:#67e8f9;text-transform:uppercase;letter-spacing:.08em}
 p{margin:6px 0 0;color:#a5b8d8;font-size:13px;line-height:1.55}
@@ -40,6 +45,12 @@ button.ghost{background:none;color:#93c5fd}
         <p>Your pixel pet that reads the screen and answers with your own Gemini key.</p>
       </div>
     </div>
+  </section>
+
+  <section class="card">
+    <h2>Your pet</h2>
+    <p>Pick the character that floats on your pages. It changes straight away, on every open tab.</p>
+    <div class="pets" id="pets"></div>
   </section>
 
   <section class="card">

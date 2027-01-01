@@ -1,57 +1,122 @@
-// Shared by the content script and the settings page:
-// the pixel pet sprite and the shortcut helpers.
+// Shared by the content script, the settings page and the service worker:
+// the pixel pets and the shortcut helpers.
 (function (g) {
-  const PALETTE = {
-    d: "#1e3a8a", // outline
-    b: "#3b82f6", // body
-    w: "#ffffff", // eye white
-    k: "#0b1020", // pupil / mouth
-    c: "#67e8f9", // scanning eyes
-    g: "#34d399", // happy
-    p: "#f472b6", // tongue
-    r: "#f87171", // error
-    y: "#fde047"  // antenna light
-  };
+  // Colours every pet shares: pupils, eye white, blush, scan, sparkle, sweat.
+  const COMMON = {"k": "#1f2937", "w": "#ffffff", "p": "#fb7185", "c": "#22d3ee", "y": "#fde047", "t": "#60a5fa", "r": "#ef4444"};
 
-  // Each frame: [eye top row, eye bottom row, mouth, antenna colour]
-  const FRAMES = {
-    idle:   ["wk", "wk", "bkkb", "y"],
-    blink:  ["bb", "kk", "bkkb", "y"],
-    look:   ["kw", "kw", "bbkk", "y"],
-    scan:   ["cc", "cw", "bkkb", "c"],
-    scan2:  ["cw", "cc", "bkkb", "w"],
-    answer: ["kk", "bb", "kppk", "g"],
-    error:  ["rk", "kr", "krrk", "r"]
+  // Each pet is a 16x16 body. o outline, b body, h highlight, s shade, p pink.
+  const PETS = {
+    slime: {
+      name: "Slime",
+      colours: {"o": "#14532d", "b": "#4ade80", "h": "#bbf7d0", "s": "#22c55e"},
+      body: [
+        "................",
+        "................",
+        ".....oooooo.....",
+        "...oohhhhbboo...",
+        "..ohhhbbbbbbbo..",
+        ".ohhbbbbbbbbbbo.",
+        ".ohbbbbbbbbbbbo.",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "osbbbbbbbbbbbbso",
+        ".osssssssssssso.",
+        "..oooooooooooo..",
+        "................"
+      ]
+    },
+    cat: {
+      name: "Cat",
+      colours: {"o": "#7c2d12", "b": "#fb923c", "h": "#fed7aa", "s": "#ea580c"},
+      body: [
+        "................",
+        "..oo........oo..",
+        ".opbo......obpo.",
+        ".obbboooooobbbo.",
+        ".obhhbbbbbbbbbo.",
+        "obhhbbbbbbbbbbbo",
+        "obhbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        ".osbbbbbbbbbbso.",
+        "..osssssssssso..",
+        "...oooooooooo...",
+        "................"
+      ]
+    },
+    ghost: {
+      name: "Ghost",
+      colours: {"o": "#3730a3", "b": "#eef2ff", "h": "#ffffff", "s": "#c7d2fe"},
+      body: [
+        "................",
+        "....oooooooo....",
+        "..oohhhhbbbboo..",
+        ".ohhhbbbbbbbbbo.",
+        ".ohhbbbbbbbbbbo.",
+        "obhbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "obbbbbbbbbbbbbbo",
+        "osbbosbbbbosbbso",
+        "osbo.osbbso.osbo",
+        ".oo...oooo...oo."
+      ]
+    }
   };
+  const DEFAULT_PET = "slime";
 
-  function rows(name) {
-    const f = FRAMES[name] || FRAMES.idle;
-    const eyes = r => ".db" + r + "bb" + r + "bd.";
-    return [
-      "....." + f[3] + f[3] + ".....",
-      "..dddddddd..",
-      ".dbbbbbbbbd.",
-      eyes(f[0]),
-      eyes(f[1]),
-      ".dbbbbbbbbd.",
-      ".dbb" + f[2] + "bbd.",
-      ".dbbbbbbbbd.",
-      "..dddddddd..",
-      "..dd....dd..",
-      ".ddd....ddd."
-    ];
+  // Each state: [left eye 3x3, right eye 3x3, mouth 2 rows x 4, extra pixels [x, y, colour]]
+  const STATES = {
+    idle: [["www", "wkk", "wkk"], ["www", "wkk", "wkk"], ["bkkb", "bbbb"], []],
+    blink: [["bbb", "kkk", "bbb"], ["bbb", "kkk", "bbb"], ["bkkb", "bbbb"], []],
+    look: [["www", "kkw", "kkw"], ["www", "kkw", "kkw"], ["bkkb", "bbbb"], []],
+    scan: [["www", "ccw", "ccw"], ["www", "ccw", "ccw"], ["bkkb", "bbbb"], [[6, 0, "c"]]],
+    scan2: [["www", "wcc", "wcc"], ["www", "wcc", "wcc"], ["bkkb", "bbbb"], [[6, 0, "c"], [8, 0, "c"]]],
+    scan3: [["www", "ccw", "ccw"], ["www", "ccw", "ccw"], ["bkkb", "bbbb"], [[6, 0, "c"], [8, 0, "c"], [10, 0, "c"]]],
+    answer: [["bkb", "kbk", "bbb"], ["bkb", "kbk", "bbb"], ["kkkk", "bppb"], [[0, 3, "y"], [15, 2, "y"], [14, 0, "y"]]],
+    answer2: [["bkb", "kbk", "bbb"], ["bkb", "kbk", "bbb"], ["kkkk", "bppb"], [[0, 1, "y"], [15, 4, "y"], [1, 0, "y"]]],
+    error: [["kbb", "bkb", "kbb"], ["bbk", "bkb", "bbk"], ["bkkb", "kbbk"], [[14, 3, "t"], [14, 4, "t"]]]
+  };
+  const FACE_ROW = 7;
+
+  function petId(id) { return PETS[id] ? id : DEFAULT_PET; }
+  function palette(id) { return Object.assign({}, COMMON, PETS[petId(id)].colours); }
+
+  function rows(state, id) {
+    const grid = PETS[petId(id)].body.map(r => r.split(""));
+    const s = STATES[state] || STATES.idle;
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      grid[FACE_ROW + i][3 + j] = s[0][i][j];
+      grid[FACE_ROW + i][10 + j] = s[1][i][j];
+    }
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) grid[FACE_ROW + 3 + i][6 + j] = s[2][i][j];
+    grid[FACE_ROW + 2][1] = "p";
+    grid[FACE_ROW + 2][14] = "p";
+    s[3].forEach(e => { grid[e[1]][e[0]] = e[2]; });
+    return grid.map(r => r.join(""));
   }
 
-  function svg(name) {
-    const grid = rows(name);
+  function svg(state, id) {
+    const grid = rows(state, id);
+    const colours = palette(id);
     let cells = "";
     grid.forEach((row, y) => {
       for (let x = 0; x < row.length; x++) {
-        const colour = PALETTE[row[x]];
+        const colour = colours[row[x]];
         if (colour) cells += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${colour}"/>`;
       }
     });
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 ${grid.length}" ` +
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" ` +
       `shape-rendering="crispEdges" width="100%" height="100%">${cells}</svg>`;
   }
 
@@ -82,5 +147,5 @@
     return parts.join("+");
   }
 
-  g.NexuShared = { svg, rows, PALETTE, FRAMES, DEFAULT_SHORTCUTS, combo };
+  g.NexuShared = { svg, rows, palette, petId, PETS, DEFAULT_PET, STATES, DEFAULT_SHORTCUTS, combo };
 })(globalThis);

@@ -2,34 +2,39 @@ importScripts("shared.js");
 
 // The toolbar icon is drawn from the same pixel sprite as the pet,
 // so the extension ships no image files.
-function drawIcon(size) {
-  const grid = NexuShared.rows("idle");
-  const cell = Math.floor(size / 12);
-  const offX = Math.floor((size - cell * 12) / 2);
-  const offY = Math.floor((size - cell * grid.length) / 2);
+function drawIcon(size, pet) {
+  const grid = NexuShared.rows("idle", pet);
+  const colours = NexuShared.palette(pet);
+  const cell = size / 16;
   const canvas = new OffscreenCanvas(size, size);
   const ctx = canvas.getContext("2d");
   grid.forEach((row, y) => {
     for (let x = 0; x < row.length; x++) {
-      const colour = NexuShared.PALETTE[row[x]];
+      const colour = colours[row[x]];
       if (!colour) continue;
       ctx.fillStyle = colour;
-      ctx.fillRect(offX + x * cell, offY + y * cell, cell, cell);
+      ctx.fillRect(Math.round(x * cell), Math.round(y * cell), Math.ceil(cell), Math.ceil(cell));
     }
   });
   return ctx.getImageData(0, 0, size, size);
 }
 
 function setPixelIcon() {
-  try {
-    chrome.action.setIcon({ imageData: { 16: drawIcon(16), 32: drawIcon(32), 48: drawIcon(48), 128: drawIcon(128) } });
-  } catch (e) {
-    console.warn("Nexu could not draw its icon:", e);
-  }
+  chrome.storage.local.get({ pet: NexuShared.DEFAULT_PET }, data => {
+    try {
+      const pet = NexuShared.petId(data.pet);
+      chrome.action.setIcon({
+        imageData: { 16: drawIcon(16, pet), 32: drawIcon(32, pet), 48: drawIcon(48, pet), 128: drawIcon(128, pet) }
+      });
+    } catch (e) {
+      console.warn("Nexu could not draw its icon:", e);
+    }
+  });
 }
 
 chrome.runtime.onInstalled.addListener(setPixelIcon);
 chrome.runtime.onStartup.addListener(setPixelIcon);
+chrome.storage.onChanged.addListener(changes => { if (changes.pet) setPixelIcon(); });
 setPixelIcon();
 
 chrome.action.onClicked.addListener(async (tab) => {

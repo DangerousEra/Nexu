@@ -7,6 +7,8 @@
   let hideTimer = null;
   let animTimer = null;
   let pos = null;
+  let petName = Shared.DEFAULT_PET;
+  let frame = "idle";
 
   // ---------- UI (inside a shadow root so page styles cannot touch it) ----------
   const host = document.createElement("div");
@@ -16,8 +18,8 @@
     <style>
       *{box-sizing:border-box;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
       #wrap{position:fixed;z-index:2147483647;width:64px;user-select:none}
-      #pet{display:block;width:64px;height:59px;padding:0;border:0;background:none;cursor:grab;
-        filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:bob 2.6s steps(2) infinite;touch-action:none}
+      #pet{display:block;width:64px;height:64px;padding:0;border:0;background:none;cursor:grab;
+        filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:bob 1.2s steps(2) infinite;touch-action:none}
       #pet:active{cursor:grabbing}
       #menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:none;gap:4px;padding-top:4px;white-space:nowrap}
       #wrap:hover #menu{display:flex}
@@ -53,7 +55,7 @@
   const tag = shadow.getElementById("tag");
   const text = shadow.getElementById("text");
 
-  function setFrame(name) { pet.innerHTML = Shared.svg(name); }
+  function setFrame(name) { frame = name; pet.innerHTML = Shared.svg(name, petName); }
 
   function idleLoop() {
     clearInterval(animTimer);
@@ -68,8 +70,9 @@
   function scanLoop() {
     clearInterval(animTimer);
     let n = 0;
+    const frames = ["scan", "scan2", "scan3"];
     setFrame("scan");
-    animTimer = setInterval(() => setFrame(n++ % 2 ? "scan2" : "scan"), 220);
+    animTimer = setInterval(() => setFrame(frames[++n % 3]), 220);
   }
 
   function place() {
@@ -92,7 +95,12 @@
 
   function say(kind, label, message, keep) {
     clearInterval(animTimer);
-    setFrame(kind === "error" ? "error" : "answer");
+    if (kind === "error") setFrame("error");
+    else {
+      let n = 0;
+      setFrame("answer");
+      animTimer = setInterval(() => setFrame(n++ % 2 ? "answer" : "answer2"), 350);
+    }
     bubble.classList.toggle("error", kind === "error");
     tag.textContent = label;
     text.textContent = message;
@@ -321,15 +329,21 @@
   }, true);
 
   safe(() => {
-    chrome.storage.local.get({ shortcuts: Shared.DEFAULT_SHORTCUTS, petPos: null, petVisible: true }, data => {
+    chrome.storage.local.get({ shortcuts: Shared.DEFAULT_SHORTCUTS, petPos: null, petVisible: true, pet: Shared.DEFAULT_PET }, data => {
       shortcuts = { ...Shared.DEFAULT_SHORTCUTS, ...(data.shortcuts || {}) };
       pos = data.petPos;
+      petName = Shared.petId(data.pet);
+      setFrame(frame);
       if (data.petVisible === false) host.style.display = "none";
       place();
     });
     chrome.storage.onChanged.addListener(changes => {
       if (changes.shortcuts) {
         shortcuts = { ...Shared.DEFAULT_SHORTCUTS, ...(changes.shortcuts.newValue || {}) };
+      }
+      if (changes.pet) {
+        petName = Shared.petId(changes.pet.newValue);
+        setFrame(frame);
       }
     });
     chrome.runtime.onMessage.addListener(message => {
